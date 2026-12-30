@@ -2,13 +2,13 @@
    LOGINFLUX - Premium Admin Settings UI
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+/* System font stack avoids render-blocking external font requests. */
 
 .loginflux-admin-wrap {
     width: auto;
     max-width: 100%;
     margin: 20px 20px 20px 0;
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
     color: #1e293b;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -1441,5 +1441,15 @@
     border-color: var(--loginflux-accent);
     box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
     outline: none;
+}
+
+/* Accessibility & CPU savings: pause preview animations for reduced-motion users */
+@media (prefers-reduced-motion: reduce) {
+    .loginflux-admin-wrap *,
+    .loginflux-admin-wrap *::before,
+    .loginflux-admin-wrap *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
 

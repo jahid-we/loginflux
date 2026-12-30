@@ -2,7 +2,7 @@
    LOGINFLUX - Hyper-Modern Animated Visuals & Glass Edition
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+/* System font stack avoids render-blocking external font requests and protects visitor privacy. */
 
 :root {
     --loginflux-primary: #6366f1;
@@ -107,7 +107,7 @@ body.login {
     min-height: 100vh;
     padding: 32px 16px;
     box-sizing: border-box;
-    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
     color: var(--loginflux-text);
     background-color: var(--loginflux-bg-color);
     overflow-x: hidden;
@@ -497,13 +497,20 @@ body.login.loginflux-anim-8-active::before {
     }
 }
 
+/* Keep animated background layers GPU-composited and isolated from form repaints */
+body.login::before,
+body.login::after {
+    will-change: transform;
+    contain: layout style paint;
+}
+
 /* Accessibility: Support for Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
     body.login::before,
-    body.login::after,
-    .loginflux-aurora-bg {
+    body.login::after {
         animation: none !important;
         transition: none !important;
+        will-change: auto;
     }
 }
 

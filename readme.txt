@@ -6,7 +6,7 @@ Plugin URI: https://wordpress.org/plugins/loginflux/
 Tags: login, custom login, login page, animated background, aurora background
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -30,7 +30,8 @@ Featuring built-in animated visual effects—including dynamic **Fluid Flow grad
 * **Ultra-Modern Glassmorphism UI:** Frosted glass effect with configurable backdrop blur, card background opacity, and border radius.
 * **Branding & Logo Controls:** Customize your logo image, logo dimensions, and subtitle text.
 * **Live Color Customizer:** Use the built-in WordPress Color Picker to customize primary button colors, hover states, text colors, and all animation palettes.
-* **Clean & Lightweight:** Designed to keep the login screen fast and avoid unnecessary external JavaScript dependencies.
+* **Performance & Privacy First:** Zero public frontend overhead—admin PHP modules only load in `wp-admin`, options are non-autoloaded, only the active animation's CSS variables are output, and no external Google Fonts requests are made.
+* **Clean & Lightweight:** Designed to keep the login screen fast with no external JavaScript or font dependencies.
 * **Translation Ready:** Fully internationalized and compatible with WordPress translation standards using the `loginflux` text domain.
 
 == Installation ==
@@ -55,6 +56,10 @@ When no background image is set, Loginflux renders a dynamic CSS animated gradie
 
 Yes! Upload or select a background image from the WordPress Media Library in the Background & Effects settings. When a background image is set, it takes priority over the animated gradient background.
 
+= Does this plugin affect my website's frontend performance? =
+
+No. Loginflux only loads its stylesheet on `wp-login.php` and only loads admin assets on **Settings → Loginflux**. Admin PHP files are skipped on public pages, plugin options are stored with `autoload = 'no'`, and no external Google Fonts or third-party scripts are loaded.
+
 = Does this plugin affect login security or authentication? =
 
 No. Loginflux only customizes the visual presentation and styling of the WordPress login screen. It does not modify WordPress authentication, password validation, or login security functionality.
@@ -69,6 +74,18 @@ Yes. Loginflux follows WordPress internationalization standards and uses the `lo
 2. Animated fluid gradient background with a modern glassmorphism login form.
 
 == Changelog ==
+
+= 1.4.1 =
+* Performance: Skipped loading admin-only PHP modules on public frontend requests to eliminate unnecessary parsing overhead.
+* Performance: Stored `loginflux_settings` and `loginflux_activation_redirect` with `autoload = 'no'` to keep `wp_load_alloptions()` lean.
+* Performance & Privacy: Removed render-blocking external Google Fonts `@import` rules from login and admin CSS in favor of fast, GDPR-friendly system fonts.
+* Performance: Emitted dynamic CSS custom properties only for the active animation and skipped the inline login footer `<script>` when no placeholders or footer text are set.
+* Performance & Accessibility: Added GPU layer isolation (`will-change` / `contain`) for animated backgrounds and `prefers-reduced-motion` support for admin preview cards.
+* Security: Added strict CSS color validation (`jzlf_sanitize_css_color`) and CSS `url()` escaping (`jzlf_esc_css_url`).
+* Security: Added server-side numeric bounds clamping (`jzlf_clamp_int`) and safe hex color fallbacks (`jzlf_sanitize_hex_with_default`).
+* Security: Replaced raw HTML string concatenation in the admin media uploader preview with safe DOM element creation and sanitized `localStorage` tab restoration.
+* Fix: Fixed `card_blur` and `border_radius` reverting to defaults when explicitly set to `0`.
+* Fix: Hardened activation redirect to skip AJAX, cron, WP-CLI, network admin, and bulk plugin activation.
 
 = 1.4.0 =
 * Added new "Form Controls" settings tab in the admin customizer dashboard.

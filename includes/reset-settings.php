@@ -18,7 +18,7 @@ function jzlf_reset_settings() {
 
     check_admin_referer( 'jzlf_reset_settings', 'jzlf_reset_settings_nonce' );
 
-    update_option( 'loginflux_settings', jzlf_get_default_settings() );
+    update_option( 'loginflux_settings', jzlf_get_default_settings(), 'no' );
 
     $redirect_url = add_query_arg(
         [

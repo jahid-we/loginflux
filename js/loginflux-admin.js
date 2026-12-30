@@ -78,11 +78,13 @@
             activateTab(tabs.eq(nextIndex));
         });
 
-        // Restore active tab
+        // Restore active tab safely without interpolating into a CSS selector
         if (window.localStorage) {
             var activeTab = localStorage.getItem('loginflux_active_tab');
             if (activeTab) {
-                var matchingTab = $('.loginflux-nav-tab[data-tab="' + activeTab + '"]');
+                var matchingTab = $('.loginflux-nav-tab').filter(function() {
+                    return String($(this).data('tab')) === String(activeTab);
+                });
                 if (matchingTab.length) {
                     activateTab(matchingTab.first());
                 }
@@ -112,7 +114,16 @@
                 targetInput.val(attachment.url).trigger('change');
 
                 if (targetPreview.length) {
-                    targetPreview.html('<img src="' + attachment.url + '" alt="Preview" /><button type="button" class="loginflux-remove-btn dashicons dashicons-no-alt" title="Remove image"></button>').show();
+                    var previewImg = $('<img>', {
+                        src: attachment.url,
+                        alt: 'Preview'
+                    });
+                    var removeBtn = $('<button>', {
+                        type: 'button',
+                        'class': 'loginflux-remove-btn dashicons dashicons-no-alt',
+                        title: 'Remove image'
+                    });
+                    targetPreview.empty().append(previewImg, removeBtn).show();
                 }
             });
 
